@@ -4458,6 +4458,23 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
+</script><script>
+(()=>{
+ const params=new URLSearchParams(location.search)
+ const view=['clevis','gears','clearance','bend','fit','cost'].indexOf(params.get('model'))
+ if(view>=0)document.querySelectorAll('#models + .tabs [role=tab]')[view].click()
+ if(params.get('study')==='revision')document.querySelectorAll('#cases details').forEach((el,i)=>el.open=i===2)
+ const other=document.querySelector('.locale a')
+ function updateLanguageLink(){
+  const url=new URL(other.href)
+  if(view>=0)url.searchParams.set('model',params.get('model'))
+  if(params.get('study')==='revision')url.searchParams.set('study','revision')
+  url.hash=location.hash
+  other.href=url.href
+ }
+ updateLanguageLink()
+ window.addEventListener('hashchange',updateLanguageLink)
+})()
 </script></body></html>
 <!--The MIT License
 
